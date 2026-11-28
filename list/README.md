@@ -37,20 +37,20 @@ https://cdn.jsdelivr.net/gh/brsbsc/clash@main/list/<文件名>
 
 | 文件 | 内容 | 规则数 | 上游对应规则 | 当前引用位置 |
 | ---- | ---- | ---: | ---- | ---- |
-| Custom-Long.list | 长期走代理的补充域名 | 153 | — | **smart.yaml → Custom-Long** |
+| Custom-Long.list | 长期走代理的补充域名 | 152 | — | **smart.yaml → Custom-Long** |
 | Custom-Temp.list | 临时 / 测试走代理的域名 | 9 | — | **smart.yaml → Custom-Temp** |
-| Direct.list | 直连优先白名单（授时、国内公共 DNS 及自定义直连） | 9 | [Direct](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Clash/Direct) | **smart.yaml → 国内**（第 5 位） |
-| TargetIP.list | 指定目标 IP | 5 | — | **smart.yaml → Custom-Long**、ini/nodnsleak4.ini（DIRECT） |
+| Direct.list | 直连优先白名单（授时、系统联网检测、国内公共 DNS 及自定义直连） | 25 | [Direct](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Clash/Direct) | **smart.yaml → 国内**（第 5 位） |
+| TargetIP.list | 指定目标 IP | 6 | — | **smart.yaml → Custom-Long**、ini/nodnsleak4.ini（DIRECT） |
 | SourceIP.list | 指定局域网源 IP 直连 | 1 | — | **smart.yaml → 国内**、ini/nodnsleak4.ini、ini/clashfull.list |
-| ChatGPT.list | OpenAI / ChatGPT / Sora（含 Stripe 支付风控） | 12 | `geosite/openai.mrs` | **smart.yaml → ChatGPT** |
-| Claude.list | Claude / Anthropic（含 Stripe 支付风控） | 12 | `geosite/anthropic.mrs` | **smart.yaml → Claude**、ini/clashfull.list |
-| Gemini.list | Gemini / AI Studio / NotebookLM / Antigravity | 38 | `geosite/google-deepmind.mrs` | **smart.yaml → Gemini** |
-| Grok.list | Grok / xAI | 6 | 无 | **smart.yaml → Grok**、ini/clashfull.list |
-| MetaAi.list | Meta AI + Perplexity / Groq / Dify / Genspark / Manus / Skywork | 11 | 无 | **smart.yaml → Meta AI**、ini/clashfull.list |
-| Check.list | IP 检测 / 测速 / 分流测试站点 | 59 | [Speedtest](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Clash/Speedtest)（8） | **smart.yaml → Test**、ini/clashfull.list |
-| Block.list | Adobe 正版验证拦截 | 4 | [Adobe](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Clash/Adobe)（137） | **smart.yaml → REJECT** |
+| ChatGPT.list | OpenAI / ChatGPT / Sora（含 Stripe 支付风控） | 17 | `geosite/openai.mrs` | **smart.yaml → ChatGPT** |
+| Claude.list | Claude / Anthropic（含 Stripe 支付风控） | 23 | `geosite/anthropic.mrs` | **smart.yaml → Claude**、ini/clashfull.list |
+| Gemini.list | Gemini / AI Studio / NotebookLM / Flow / Antigravity | 51 | `geosite/google-deepmind.mrs` | **smart.yaml → Gemini** |
+| Grok.list | Grok / xAI | 7 | 无 | **smart.yaml → Grok**、ini/clashfull.list |
+| MetaAi.list | Meta AI + Perplexity / Cursor / Windsurf / OpenRouter / Poe 等海外 AI | 40 | 无 | **smart.yaml → Meta AI**、ini/clashfull.list |
+| Check.list | IP 纯净度 / 归属 / 泄露检测 / 测速站点 | 81 | [Speedtest](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Clash/Speedtest)（8） | **smart.yaml → Test**、ini/clashfull.list |
+| Block.list | Adobe 正版验证拦截 | 6 | [Adobe](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Clash/Adobe)（137） | **smart.yaml → REJECT** |
 
-> 规则数为去掉注释与空行后的有效行数，统计于 2026-11-18。
+> 规则数为去掉注释与空行后的有效行数，统计于 2026-11-29。
 
 ---
 
@@ -72,9 +72,9 @@ https://cdn.jsdelivr.net/gh/brsbsc/clash@main/list/<文件名>
 #### 规则统计
 | 类型 | 数量(条) |
 | ---- | ---- |
-| DOMAIN-SUFFIX | 143 |
+| DOMAIN-SUFFIX | 142 |
 | DOMAIN-KEYWORD | 10 |
-| TOTAL | 153 |
+| TOTAL | 152 |
 
 #### 使用说明
 - behavior: `classical`，format: `text`
@@ -104,14 +104,16 @@ https://cdn.jsdelivr.net/gh/brsbsc/clash@main/list/<文件名>
 ## Direct
 
 #### 用途
-直连优先白名单：排在所有上游业务规则之前（`smart.yaml` 第 5 位），用于防止系统授时（`time.windows.com`）、国内公共 DNS 以及被上游代理规则误伤的国内域名走代理。
+直连优先白名单：排在所有上游业务规则之前（`smart.yaml` 第 5 位），用于防止系统授时（NTP）、系统联网状态检测（Captive Portal / NCSI）、国内公共 DNS（DoH / DoT / IPv4 / IPv6）以及被上游代理规则误伤的国内域名走代理。
 
 #### 规则统计
 | 类型 | 数量(条) |
 | ---- | ---- |
-| DOMAIN-SUFFIX | 3 |
-| IP-CIDR | 6 |
-| TOTAL | 9 |
+| DOMAIN | 6 |
+| DOMAIN-SUFFIX | 8 |
+| IP-CIDR | 8 |
+| IP-CIDR6 | 3 |
+| TOTAL | 25 |
 
 #### 使用说明
 - smart.yaml 中对应 **国内**，位于 `Custom-Temp` 之后、`TEST` 与所有业务规则之前，优先级高于上游规则。
@@ -127,7 +129,7 @@ https://cdn.jsdelivr.net/gh/brsbsc/clash@main/list/<文件名>
 #### 规则统计
 | 类型 | 数量(条) |
 | ---- | ---- |
-| IP-CIDR | 5 |
+| IP-CIDR | 6 |
 
 #### 使用说明
 - behavior: `classical`（每行带 `IP-CIDR,` 前缀，不能配成 `ipcidr` behavior）
@@ -151,14 +153,14 @@ https://cdn.jsdelivr.net/gh/brsbsc/clash@main/list/<文件名>
 ## ChatGPT
 
 #### 用途
-OpenAI / ChatGPT / Sora、高级语音实时通信（LiveKit 专属子域）及 Stripe 支付风控域名，已剔除 `sentry.io`、`intercom.io`、`challenges.cloudflare.com` 等无关第三方通用域名与废弃 Azure CDN。
+OpenAI / ChatGPT / Sora（含 `chat.com`、`chatgpt.site`、`crixet.com`、`oaistatsig.com`、`openai.org`）、高级语音实时通信（LiveKit 专属子域）及 Stripe 支付风控域名，已剔除 `sentry.io`、`intercom.io`、`challenges.cloudflare.com` 等无关第三方通用域名与废弃 Azure CDN。
 
 #### 规则统计
 | 类型 | 数量(条) |
 | ---- | ---- |
-| DOMAIN-SUFFIX | 11 |
+| DOMAIN-SUFFIX | 16 |
 | DOMAIN-KEYWORD | 1 |
-| TOTAL | 12 |
+| TOTAL | 17 |
 
 #### 使用说明
 - 包含完整 Stripe 支付与反欺诈风控三件套：`stripe.com`、`stripe.network`（Radar 指纹与 IP 风控检测）、`stripecdn.com`。
@@ -169,18 +171,18 @@ OpenAI / ChatGPT / Sora、高级语音实时通信（LiveKit 专属子域）及 
 ## Claude
 
 #### 用途
-Claude / Anthropic（含 Claude Code、Artifacts、官网静态资源 CDN 及 Stripe 支付风控域名）。smart.yaml 的 **Claude** 组引用本文件。
+Claude / Anthropic（含 Claude Code、Artifacts、MCP、开发者/文档新域、官网静态资源 CDN 及 Stripe 支付风控域名）。smart.yaml 的 **Claude** 组引用本文件。
 
 #### 规则统计
 | 类型 | 数量(条) |
 | ---- | ---- |
-| DOMAIN-SUFFIX | 9 |
+| DOMAIN-SUFFIX | 20 |
 | DOMAIN-KEYWORD | 2 |
 | DOMAIN | 1 |
-| TOTAL | 12 |
+| TOTAL | 23 |
 
 #### 使用说明
-- 后缀：`anthropic.com`、`claude.ai`、`claude.com`、`clau.de`、`claudemcpclient.com`、`claudeusercontent.com` + Stripe 三件套（`stripe.com`、`stripe.network`、`stripecdn.com`），外加 `servd-anthropic-website.b-cdn.net`
+- 核心后缀：`anthropic.com`、`anthropic.team`、`ant.dev`、`antspace.dev`、`claude.ai`、`claude.com`、`clau.de`、`claude.app`、`claude.dev`、`claude.new`、`claude.site`、`claudeacademy.com`、`claudemcpclient.com`、`claudemcpcontent.com`、`claudepages.dev`、`claudestudio.com`、`claudeusercontent.com` + Stripe 三件套（`stripe.com`、`stripe.network`、`stripecdn.com`），外加 `servd-anthropic-website.b-cdn.net`
 - 关键字：`anthropic`、`claude`
 - ⚠️ **支付风控注意**：ChatGPT 和 Claude 底层共用同一套 `stripe.*` 域名。由于 `smart.yaml` 中 `Claude` 排在 `ChatGPT` 前面，`stripe.*` 会优先命中风控更严的 `Claude` 组——日常给 Claude 续费天然同 IP；若给 ChatGPT 绑卡付款且两组节点不同，临时让 `Claude` 与 `ChatGPT` 指向同一节点即可。
 
@@ -189,15 +191,15 @@ Claude / Anthropic（含 Claude Code、Artifacts、官网静态资源 CDN 及 St
 ## Gemini
 
 #### 用途
-Google AI 全家桶专属域名：Gemini、DeepMind、AI Studio、Generative Language API、NotebookLM、Jules、Google AI Labs、Stitch、Opal、Antigravity 与 Gemini Code Assist。已剔除误伤范围过大的 `googleusercontent.com`、`android.googleapis.com` 以及已废弃的 `bard` / `makersuite` 旧域名。
+Google AI 全家桶专属域名：Gemini、DeepMind、Gemma、AI Studio、Generative Language API、NotebookLM、Jules、Flow、Google AI Labs、Stitch、Opal、Antigravity 与 Gemini Code Assist。已剔除误伤范围过大的 `googleusercontent.com`、`android.googleapis.com` 以及已废弃的 `bard` / `makersuite` 旧域名。
 
 #### 规则统计
 | 类型 | 数量(条) |
 | ---- | ---- |
-| DOMAIN-SUFFIX | 38 |
+| DOMAIN-SUFFIX | 51 |
 
 #### 使用说明
-- smart.yaml 的 **Gemini** 组引用本文件，确保 Google 搜索走香港节点时，Antigravity / AI Studio / NotebookLM 依然固定走解锁地区节点。
+- smart.yaml 的 **Gemini** 组引用本文件，确保 Google 搜索走香港节点时，Antigravity / AI Studio / NotebookLM / Flow 依然固定走解锁地区节点。
 
 ---
 
@@ -209,25 +211,25 @@ Grok / xAI。smart.yaml 的 **Grok** 组引用本文件。上游没有 Grok 规�
 #### 规则统计
 | 类型 | 数量(条) |
 | ---- | ---- |
-| DOMAIN-SUFFIX | 5 |
+| DOMAIN-SUFFIX | 6 |
 | DOMAIN-KEYWORD | 1 |
-| TOTAL | 6 |
+| TOTAL | 7 |
 
-内容：`grok.com`、`grok.x.com`（只匹配子域，不吞 `x.com`）、`grokusercontent.com`、`grokipedia.com`、`x.ai` 及关键字 `grok`。
+内容：`grok.com`、`grok.x.com`（只匹配子域，不吞 `x.com`）、`grokbot.com`、`grokusercontent.com`、`grokipedia.com`、`x.ai` 及关键字 `grok`。
 
 ---
 
 ## MetaAi
 
 #### 用途
-Meta AI 及其他未单独分组的 AI 产品：`meta.ai`、`metademolab.com`、`perplexity.ai`（含 `pplx.ai`、`pplx-res.cloudinary.com`）、`groq.com`、`dify.ai`（含 `difyai.com`）、`genspark.ai`、`manus.im`、`skywork.ai`。smart.yaml 中对应 **Meta AI**。
+Meta AI 及其他未单独建组的海外 AI 服务，按服务类型分段：Meta AI（`meta.ai`、`llama.com` 等）、Perplexity（含 `perplexity.com`、`pplx.ai` 及上传/图床域）、AI 编程与 Agent（Cursor、Windsurf / Codeium、Devin、Dify、Manus）、通用平台与推理 API（Cerebras、Cohere、Genspark、Groq、Mistral、OpenRouter、Poe、Skywork）及多模态创作（ElevenLabs、Midjourney、Suno）。smart.yaml 中对应 **Meta AI**。
 
 #### 规则统计
 | 类型 | 数量(条) |
 | ---- | ---- |
-| DOMAIN-SUFFIX | 10 |
-| DOMAIN | 1 |
-| TOTAL | 11 |
+| DOMAIN-SUFFIX | 38 |
+| DOMAIN | 2 |
+| TOTAL | 40 |
 
 新出现、又不值得单独建组的 AI 产品，可以先放这里。
 
@@ -236,15 +238,15 @@ Meta AI 及其他未单独分组的 AI 产品：`meta.ai`、`metademolab.com`、
 ## Check
 
 #### 用途
-IP 归属检测、测速、分流测试站点（ipip.net、ipinfo.io、test-ipv6.com、vultr 测速等）。单独分到 **Test** 组，方便切换节点验证出口 IP / 解锁情况。
+按 IP 纯净度/风控（`ippure.com`、`ping0.cc`、`scamalytics.com`、`ipapi.is`、`ipqualityscore.com` 等）、综合 IP 查询（`ipcheck.ing`、`ipinfo.io`、`ipip.net`、`test-ipv6.com` 等）、DNS 与指纹泄露（`dnscheck.tools`、`ipleak.net`、`browserleaks.com`、`browserscan.net`、`bash.ws` 等）、WebRTC STUN 及测速（`ooklaserver.net`、`speedtest.net`、`fast.com`、`speed.cloudflare.com` 等）分段归类，方便在 **Test** 组切换节点验证出口 IP 纯净度与解锁情况。已清理失效/停服域名及无关商业/个人站点，并收窄 `b0.upaiyun.com`、`ustc.edu.cn`、`l.google.com`、移除过宽的 `workers.dev`，避免误伤常规服务。
 
 #### 规则统计
 | 类型 | 数量(条) |
 | ---- | ---- |
-| DOMAIN-SUFFIX | 56 |
+| DOMAIN-SUFFIX | 70 |
+| DOMAIN | 9 |
 | IP-CIDR | 2 |
-| DOMAIN | 1 |
-| TOTAL | 59 |
+| TOTAL | 81 |
 
 #### 使用说明
 - smart.yaml 中对应 **Test**（规则集名 `TEST / Domain`）；ini/clashfull.list 中 → 🌍 国外。
@@ -255,12 +257,12 @@ IP 归属检测、测速、分流测试站点（ipip.net、ipinfo.io、test-ipv6
 ## Block
 
 #### 用途
-拦截 Adobe 正版验证 / 统计：`adobe.com`、`adobedtm.com`、`adobe.io`、`omtrdc.net`。
+拦截 Adobe 正版验证 / 遥测：`adobe.com`、`adobe.io`、`adobedtm.com`、`adobegenuine.com`、`adobestats.io`、`omtrdc.net`。
 
 #### 规则统计
 | 类型 | 数量(条) |
 | ---- | ---- |
-| DOMAIN-SUFFIX | 4 |
+| DOMAIN-SUFFIX | 6 |
 
 #### 使用说明
 - smart.yaml 中 → **REJECT**，位置在 AI / 业务规则之前。

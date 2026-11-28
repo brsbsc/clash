@@ -1,15 +1,35 @@
-# 直连优先白名单（位于业务规则之前 / 防止被上游代理规则误判）
+# 直连优先白名单（排在第 5 位，优先于上游业务规则，防止授时/联网检测/国内 DNS 被误判走代理）
 
-# === 系统授时与国内公共 DNS ===
+# === 系统授时（NTP） ===
+DOMAIN,time.apple.com
+DOMAIN-SUFFIX,cn.pool.ntp.org
+DOMAIN-SUFFIX,ntp.aliyun.com
+DOMAIN-SUFFIX,ntp.tencent.com
 DOMAIN-SUFFIX,time.windows.com
+
+# === 系统联网状态检测 ===
+DOMAIN,captive.apple.com
+DOMAIN,connect.rom.miui.com
+DOMAIN,connectivitycheck.platform.hicloud.com
+DOMAIN,www.msftconnecttest.com
+DOMAIN,www.msftncsi.com
+
+# === 国内公共 DNS（DoH / DoT / IPv4 / IPv6） ===
 DOMAIN-SUFFIX,dns.alidns.com
+DOMAIN-SUFFIX,doh.360.cn
 DOMAIN-SUFFIX,doh.pub
-IP-CIDR,223.5.5.5/32,no-resolve
-IP-CIDR,223.6.6.6/32,no-resolve
-IP-CIDR,119.29.29.29/32,no-resolve
+DOMAIN-SUFFIX,dot.pub
+IP-CIDR,1.12.12.12/32,no-resolve
 IP-CIDR,114.114.114.114/32,no-resolve
 IP-CIDR,114.114.115.115/32,no-resolve
+IP-CIDR,119.28.28.28/32,no-resolve
+IP-CIDR,119.29.29.29/32,no-resolve
 IP-CIDR,180.76.76.76/32,no-resolve
+IP-CIDR,223.5.5.5/32,no-resolve
+IP-CIDR,223.6.6.6/32,no-resolve
+IP-CIDR6,2400:3200::1/128,no-resolve
+IP-CIDR6,2400:3200:baba::1/128,no-resolve
+IP-CIDR6,2402:4e00::/128,no-resolve
 
 # === 自定义强制直连 ===
 # IP-CIDR,216.40.86.112/24,no-resolve

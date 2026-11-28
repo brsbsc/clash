@@ -1,7 +1,6 @@
 # 长期代理补充列表（排在第 3 位，优先于所有上游业务规则）
 
 # === AI、编程与中转服务 ===
-DOMAIN-SUFFIX,poke.com
 DOMAIN-SUFFIX,1key.me
 DOMAIN-SUFFIX,88code.org
 DOMAIN-SUFFIX,agentrouter.org
@@ -17,6 +16,7 @@ DOMAIN-SUFFIX,lobechat.com
 DOMAIN-SUFFIX,nousresearch.com
 DOMAIN-SUFFIX,odysseia-index.pages.dev
 DOMAIN-SUFFIX,ohmygpt.com
+DOMAIN-SUFFIX,poke.com
 DOMAIN-SUFFIX,sillytavern.app
 DOMAIN-SUFFIX,workbuddy.ai
 DOMAIN-SUFFIX,x666.me
@@ -71,6 +71,7 @@ DOMAIN-KEYWORD,angrybird
 DOMAIN-KEYWORD,paradox
 DOMAIN-SUFFIX,cdn-live.warthunder.com
 DOMAIN-SUFFIX,enlisted.net
+# 注意：以下 3 条排在第 3 位，会优先于第 20 位 Facebook 组命中；如仅需 Quest VR 走本组可移除它们
 DOMAIN-SUFFIX,facebook.com
 DOMAIN-SUFFIX,fbcdn.net
 DOMAIN-SUFFIX,limbic.com
@@ -87,14 +88,13 @@ DOMAIN-SUFFIX,topwargame.com
 DOMAIN-SUFFIX,trade.gaijin.net
 
 # === 机场、VPS、CDN 与免费域名 ===
-DOMAIN-SUFFIX,ovhcloud.com
-DOMAIN-SUFFIX,kimsufi.com
 DOMAIN-KEYWORD,candytally
 DOMAIN-KEYWORD,hongxing
 DOMAIN-SUFFIX,1000qm.vip
 DOMAIN-SUFFIX,api-flowercloud.com
 DOMAIN-SUFFIX,candycloud288.cc
 DOMAIN-SUFFIX,cctld.kg
+# 注意：排在第 3 位，会优先于 Check.list 中的 speed.cloudflare.com / stun.cloudflare.com 命中
 DOMAIN-SUFFIX,cloudflare.com
 DOMAIN-SUFFIX,dappcdn.com
 DOMAIN-SUFFIX,dpdns.org
@@ -103,10 +103,12 @@ DOMAIN-SUFFIX,edge08.110.ir.cdn.ir
 DOMAIN-SUFFIX,edu.kg
 DOMAIN-SUFFIX,flarecloud.net
 DOMAIN-SUFFIX,kfc-api.sxxe.net
+DOMAIN-SUFFIX,kimsufi.com
 DOMAIN-SUFFIX,liangxin.xyz
 DOMAIN-SUFFIX,nanako.vip
 DOMAIN-SUFFIX,nmslb.com
 DOMAIN-SUFFIX,oixcloud.com
+DOMAIN-SUFFIX,ovhcloud.com
 DOMAIN-SUFFIX,polocloud.net
 DOMAIN-SUFFIX,rstar.cloud
 DOMAIN-SUFFIX,shareyour.cc
@@ -161,10 +163,6 @@ DOMAIN-SUFFIX,mfmao.de
 DOMAIN-SUFFIX,mlh.com
 DOMAIN-SUFFIX,onlyfans.com
 DOMAIN-SUFFIX,p6m6.com
-DOMAIN-SUFFIX,roum20.xyz
-DOMAIN-SUFFIX,roum22.xyz
-DOMAIN-SUFFIX,roum26.xyz
-DOMAIN-SUFFIX,rouman5.com
 DOMAIN-SUFFIX,shiqianjiang.cn
 DOMAIN-SUFFIX,towm85.xyz
 DOMAIN-SUFFIX,waimaosass.icu
